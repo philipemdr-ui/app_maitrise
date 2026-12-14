@@ -829,7 +829,14 @@ function glRenderLock(){
       <div class="lockmsg" id="glmsg"></div></div>
   </div>`;
 }
-function glBuy(){ if(GL_CHECKOUT_URL.indexOf("COLE-AQUI")===0){ alert("Le lien de paiement n’est pas encore configuré."); return; } window.open(GL_CHECKOUT_URL,"_blank"); }
+/* Abre o checkout da KashPay: tenta nova aba; se o navegador bloquear (app do Instagram/Facebook, app instalado, bloqueador de pop-up), abre na mesma aba */
+function maitriseOpenCheckout(url){
+  var w=null;
+  try{ w=window.open(url,"_blank"); }catch(e){ w=null; }
+  if(!w || w.closed || typeof w.closed==="undefined"){ location.href=url; return; }
+  try{ w.opener=null; }catch(e){}
+}
+function glBuy(){ if(GL_CHECKOUT_URL.indexOf("COLE-AQUI")===0){ alert("Le lien de paiement n’est pas encore configuré."); return; } maitriseOpenCheckout(GL_CHECKOUT_URL); }
 function glRedeem(){
   const inp=document.getElementById("glcodein"), msg=document.getElementById("glmsg");
   const code=(inp.value||"").toUpperCase().replace(/\s+/g,"").trim();
@@ -935,7 +942,7 @@ function accRenderLock(){
       <div class="lockmsg" id="accmsg"></div></div>
   </div>`;
 }
-function accBuy(){ if(ACC_CHECKOUT_URL.indexOf("COLE-AQUI")===0){ alert("Le lien de paiement n’est pas encore configuré."); return; } window.open(ACC_CHECKOUT_URL,"_blank"); }
+function accBuy(){ if(ACC_CHECKOUT_URL.indexOf("COLE-AQUI")===0){ alert("Le lien de paiement n’est pas encore configuré."); return; } maitriseOpenCheckout(ACC_CHECKOUT_URL); }
 function accRedeem(){
   const inp=document.getElementById("acccodein"), msg=document.getElementById("accmsg");
   const code=(inp.value||"").toUpperCase().replace(/\s+/g,"").trim();
@@ -982,7 +989,7 @@ function recRenderLock(){
       <div class="lockmsg" id="recmsg"></div></div>
   </div>`;
 }
-function recBuy(){ if(REC_CHECKOUT_URL.indexOf("COLE-AQUI")===0){ alert("Le lien de paiement n’est pas encore configuré."); return; } window.open(REC_CHECKOUT_URL,"_blank"); }
+function recBuy(){ if(REC_CHECKOUT_URL.indexOf("COLE-AQUI")===0){ alert("Le lien de paiement n’est pas encore configuré."); return; } maitriseOpenCheckout(REC_CHECKOUT_URL); }
 function recRedeem(){
   const inp=document.getElementById("reccodein"), msg=document.getElementById("recmsg");
   const code=(inp.value||"").toUpperCase().replace(/\s+/g,"").trim();
@@ -1029,7 +1036,7 @@ function vipRenderLock(){
       <div class="lockmsg" id="vipmsg"></div></div>
   </div>`;
 }
-function vipBuy(){ if(VIP_CHECKOUT_URL.indexOf("COLE-AQUI")===0){ alert("Le lien de paiement n’est pas encore configuré."); return; } window.open(VIP_CHECKOUT_URL,"_blank"); }
+function vipBuy(){ if(VIP_CHECKOUT_URL.indexOf("COLE-AQUI")===0){ alert("Le lien de paiement n’est pas encore configuré."); return; } maitriseOpenCheckout(VIP_CHECKOUT_URL); }
 function vipRedeem(){
   const inp=document.getElementById("vipcodein"), msg=document.getElementById("vipmsg");
   const code=(inp.value||"").toUpperCase().replace(/\s+/g,"").trim();
