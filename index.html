@@ -788,7 +788,7 @@ glInit();
 
 /* ================= GLUCOMAX: desbloqueio por código ou compra ================= */
 /* Link do checkout do GlucoMax para quem compra dentro do app (cole o link da KashPay aqui) */
-const GL_CHECKOUT_URL = "https://checkout.kashpay.com/checkout/checkout-1797223358619";
+const GL_CHECKOUT_URL = "https://checkout.kashpay.com.br/checkout/checkout-1797223358619";
 const GL_PRICE = "69 €";
 /* Códigos aceitos, guardados como SHA-256 (o código em si não aparece no arquivo).
    Para trocar ou adicionar um código, gere o SHA-256 do novo código em MAIÚSCULAS e acrescente aqui. */
@@ -830,7 +830,20 @@ function glRenderLock(){
   </div>`;
 }
 /* Abre o checkout da KashPay: tenta nova aba; se o navegador bloquear (app do Instagram/Facebook, app instalado, bloqueador de pop-up), abre na mesma aba */
+/* UTMs das compras feitas DENTRO do app, para separar na Utmify das vendas vindas de anúncio */
+var MAITRISE_APP_UTM = { utm_source:"app_maitrise", utm_medium:"in_app" };
+function maitriseUtm(url){
+  try{
+    var u=new URL(url), tab="";
+    if(url===GL_CHECKOUT_URL) tab="glucomax"; else if(url===ACC_CHECKOUT_URL) tab="accelerateur";
+    else if(url===REC_CHECKOUT_URL) tab="recettes"; else if(url===VIP_CHECKOUT_URL) tab="vip";
+    Object.keys(MAITRISE_APP_UTM).forEach(function(k){ u.searchParams.set(k,MAITRISE_APP_UTM[k]); });
+    u.searchParams.set("utm_campaign","app_upsell"); u.searchParams.set("utm_content","aba_"+(tab||"app"));
+    return u.toString();
+  }catch(e){ return url; }
+}
 function maitriseOpenCheckout(url){
+  url=maitriseUtm(url);
   var w=null;
   try{ w=window.open(url,"_blank"); }catch(e){ w=null; }
   if(!w || w.closed || typeof w.closed==="undefined"){ location.href=url; return; }
@@ -914,7 +927,7 @@ wnMaybe();
 
 
 /* ================= ACCÉLÉRATEUR: aba bloqueada (código ou compra no app) ================= */
-const ACC_CHECKOUT_URL = "https://checkout.kashpay.com/checkout/checkout-1797223237183";
+const ACC_CHECKOUT_URL = "https://checkout.kashpay.com.br/checkout/checkout-1797223237183";
 const ACC_PRICE = "47 €";   /* ex.: "47 €" — vazio = o preço não aparece */
 const ACC_CODES = ["f2a053e24e14215014d5dd628829c60c6e6edb407679cf4d58535f8030e11132"];
 const ACC_UNLOCK_KEY = "maitrise_accel_unlock";
@@ -961,7 +974,7 @@ document.getElementById("lang").addEventListener("change", ev => { const fr=docu
 accRenderLock(); accApplyLock();
 
 /* ================= RECETTES (Cuisine vitalité): aba bloqueada (código ou compra no app) ================= */
-const REC_CHECKOUT_URL = "https://checkout.kashpay.com/checkout/checkout-1797223546647";
+const REC_CHECKOUT_URL = "https://checkout.kashpay.com.br/checkout/checkout-1797223546647";
 const REC_PRICE = "29 € / trimestre";   /* vazio = o preço não aparece */
 const REC_CODES = ["c2a62079d6aa89d5a986ff1ca40c82b5910406695a693a6500efa3aba6c4b34a"];
 const REC_UNLOCK_KEY = "maitrise_recettes_unlock";
@@ -1009,7 +1022,7 @@ recRenderLock(); recApplyLock();
 document.querySelectorAll(".navlinks button").forEach(function(bt){ bt.addEventListener("click",function(){ try{ bt.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); }catch(e){} }); });
 
 /* ================= ACCÈS VIP: aba bloqueada (código ou compra no app) ================= */
-const VIP_CHECKOUT_URL = "https://checkout.kashpay.com/checkout/checkout-1797223920301";
+const VIP_CHECKOUT_URL = "https://checkout.kashpay.com.br/checkout/checkout-1797223920301";
 const VIP_PRICE = "79 €";   /* vazio = o preço não aparece */
 const VIP_EMAIL = "philipe.mdr@gmail.com";
 const VIP_CODES = ["5ca128bc89a7683e7c06b8d6fd45dc98ed967283c15584c95ce6cbfd6ed2cced"];
